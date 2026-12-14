@@ -1,4 +1,6 @@
-<h1 align="center">Project Done</h1>
+<h1 align="center">
+  <img src="./assets/brand/project-done.png" width="560" alt="Project Done">
+</h1>
 <p align="center"><strong>你来决策，Agent 负责执行，工程经验得以留存。</strong></p>
 <p align="center">
   <a href="./README.md">English</a> · 简体中文 ·
@@ -114,7 +116,7 @@ $project-retro 带我读一遍取消订单的代码。为什么一次都没写�
 
 ## 使用文档
 
-[使用手册](docs/zh-CN/guide.md) · [配置说明](docs/zh-CN/guide.md#配置) · [完整案例](examples/README.zh-CN.md) · [English guide](docs/en/guide.md) · [版本记录](CHANGELOG.md)
+[使用手册](docs/zh-CN/guide.md) · [配置说明](docs/zh-CN/guide.md#配置) · [完整案例](examples/README.zh-CN.md) · [English guide](docs/en/guide.md) · [项目标志](assets/brand) · [版本记录](CHANGELOG.md)
 
 ## 常见问题
 

@@ -1,5 +1,6 @@
-<h1 align="center">Project Done</h1>
-<p align="center"><strong>You decide. Agents execute. Knowledge stays.</strong></p>
+<h1 align="center">
+  <img src="./assets/brand/project-done.png" width="560" alt="Project Done — You decide. Agents execute. Knowledge stays.">
+</h1>
 <p align="center">
   English · <a href="./README.zh-CN.md">简体中文</a> ·
   <a href="#quick-start">Quick start</a> ·
@@ -116,7 +117,7 @@ won the race? Which test should I read first? Explain in chat only.
 
 ## Documentation
 
-[User guide](docs/en/guide.md) · [Configuration](docs/en/guide.md#configuration) · [Worked examples](examples/README.md) · [简体中文手册](docs/zh-CN/guide.md) · [Changelog](CHANGELOG.md)
+[User guide](docs/en/guide.md) · [Configuration](docs/en/guide.md#configuration) · [Worked examples](examples/README.md) · [简体中文手册](docs/zh-CN/guide.md) · [Logos](assets/brand) · [Changelog](CHANGELOG.md)
 
 ## FAQ
 
