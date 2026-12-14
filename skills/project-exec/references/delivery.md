@@ -1,0 +1,29 @@
+# Delivery, integration, and knowledge maintenance
+
+## Help the user decide what comes next
+
+Tailor the handoff to the agreed stopping point and risk. Start with the outcome, rationale, affected modules and files, what was reused, and how key calls produce the result. For small edits, cover the change, checks performed, and remaining impact. When nothing changed, give the analysis or review findings and supporting evidence.
+
+Compare the actual version and verification results at each level with the acceptance criteria. State the risk level, open issues, unverified behavior and impact, blockers, and whether to proceed to integration testing, formal testing, or release. Distinguish implementation, self-review, independent review, lead review, human review, local verification, readiness for testing, live integration tests, verification of integrated code, release, and observed business effects. Support each claim separately. Never claim release readiness with prerequisites unmet or accept risks beyond your authority on the user's behalf.
+
+Where relevant, explain release dependencies, order, monitoring signals, stop or rollback conditions, recoverable version, recovery steps, and how to verify recovery. Assess data writes and external effects separately. Reverting code does not guarantee data recovery. Distinguish prepared instructions from actions taken.
+
+## Guide human review
+
+Help the user open the exact candidate and inspect it in order. Identify the absolute workspace path, repository, branch or detached HEAD, starting and candidate versions, and uncommitted and untracked content. Include key independent findings, fixes, verification after fixes, and decisions still requiring human judgment.
+
+Choose a reading order based on risk. At each stop give the repository-relative path, a stable symbol such as a class or method, what to check, why it comes at this point, and where to go next. A useful path starts at the entry point or contract for inputs and scope, follows decisions through the core rules, and checks ownership, exceptions, and rollback at data access or external calls. Finish with callers, UI, or tests that demonstrate the visible outcome. Highlight the most consequential differences first. A file list alone is insufficient. Provide a [verification checklist](verification.md) when the user needs to test in the target environment.
+
+## Verify integration and worktree status
+
+Hand off or integrate only as authorized. Protect existing changes in the target workspace. Compare actual commits and target code on the agreed integration branch with the review evidence, including manual changes and work by others. After cherry-picks or squash merges, inspect the actual target diff. A branch name, local commit, worktree test, or report of a merge alone cannot establish that the complete candidate reached the target. Record differences and results of affected reviews and regression checks. Mark inaccessible checks as pending.
+
+For each worktree include review, integration, and usage status alongside the candidate details. State if there is no candidate commit or usage is unknown. Apply the [worktree criteria](workspace.md) individually. List what to retain or consider for removal, why, blockers, and supported next actions. Cleanup requires permission.
+
+## Keep long-term knowledge factual
+
+- When code and documentation disagree, compare the documented baseline with the actual workspace first. Distinguish factual errors in the original, version differences, unintegrated candidates, and changed business rules. Recheck only the relevant paths. Explain impact on this task and future use. Identify which versions each statement covers. For a proven factual error, the designated maintainer may correct the original baseline's description only with active maintenance permission and permission to write in this task.
+- At handoff, determine whether long-term guidance is affected. The implementation agent or actual implementer identifies affected sections, previous wording, candidate changes, code version, and evidence. The workstream lead checks the basis for approval and the plan. The independent reviewer compares guidance with the candidate according to risk. Leave unaffected text unchanged.
+- Keep unintegrated changes only in authorized task records. Identify sections awaiting updates and how to locate evidence. Without write permission, hand off in chat. At later takeover, integration checks, and delivery, the overall lead or designated maintainer actively checks pending items, including manual integration by the user in an IDE. After verification, update within existing authority and note the outcome at the original handoff location where permitted. Only active collaborators perform these checks. Do not set up background monitors.
+- Within verified maintenance authority, update code entry points and symbols, frameworks and established implementations, confirmed business rules, service dependencies and data sources, query and transaction boundaries, and build and test procedures. Cite repository, applicable commit, relative path, and stable symbol. Cite confirmation for rules. Report actual tests, unverified environments, and deployment status separately. Changes to global guidance, major architectural constraints, security and permission boundaries, engineering quality standards, review and verification requirements, or business rules require user confirmation.
+- Only the overall lead or one designated writer may edit a shared document at a time. Others provide proposed changes and evidence. Reread before editing and incorporate valid changes since the last read. Limit edits to affected sections and applicable versions. Check the actual diff and links afterward. If merging safely is impossible, retain the candidate and report the conflict. Assigning responsibilities provides no file lock.

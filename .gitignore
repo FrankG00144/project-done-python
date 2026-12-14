@@ -1,0 +1,18 @@
+# Local editors and operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Local instructions and private notes
+/AGENTS.md
+/.agents/
+/private/
+/notes/
+.env
+.env.*
+*.local
+*.log
+*.bundle
+*.zip
