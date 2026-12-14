@@ -2,80 +2,134 @@
 <p align="center"><strong>You decide. Agents execute. Knowledge stays.</strong></p>
 <p align="center">
   English · <a href="./README.zh-CN.md">简体中文</a> ·
+  <a href="#quick-start">Quick start</a> ·
   <a href="./docs/en/guide.md">User guide</a> ·
   <a href="./examples/README.md">Worked examples</a> ·
   <a href="./LICENSE">MIT</a>
 </p>
 
-**Project Done is a set of three skills for Codex.** Agree on how a change should work, let an agent implement and check it, then pick up the next session with a record of what changed and why.
+**Project Done gives you three Codex skills for taking a feature or bug fix from an agreed plan to code you can review.** You decide what should change, approve the approach and set the limits. Agents implement, test and review the change within those limits.
 
-Suppose a customer cancels an order while a payment is settling. The service returns success. Three tests pass. **Did the order actually change state?** The answer depends on which operation won, which version you checked, and what the tests observed. Those details often disappear when the conversation ends.
+When you come back, you get a suggested reading order for the diff, the checks that actually ran and the risks that remain. If someone else picks up the work, a short Markdown record can tell them which decisions still stand. If you want to maintain the code yourself, ask for a walkthrough that traces one request through the code, from entry point to result.
 
-Project Done grew out of that gap. It puts the decision in front of you, asks the agent to verify the observable result, and keeps enough evidence for the next developer to challenge it.
+## Why Project Done?
 
-## Pick a starting point
+Writing code is only part of the work you delegate. You may still find yourself asking the same questions on every task.
 
-| If you want to… | Use | What you get |
-| --- | --- | --- |
-| Turn a request into a change you can review | [`$project-exec`](skills/project-exec/SKILL.md) | A plan, acceptance cases, scoped implementation, verification and a reading order for the diff |
-| Resume work without replaying the whole chat | [`$project-log`](skills/project-log/SKILL.md) | A short Markdown entry point with current decisions, owners, evidence and the next open question |
-| Understand a change or learn from an incident | [`$project-retro`](skills/project-retro/SKILL.md) | A walkthrough, a retrospective or a lesson you can check against future code |
+- **“Why did it start coding? We were still discussing the design.”** Agree on the plan and explicitly authorize implementation. You can do both in one reply.
+- **“Why am I explaining this again?”** When a chat gets long or a different agent takes over, recover the decision, its rationale and the next step from the same record.
+- **“Which version passed those tests?”** Tie review findings and test results to the exact change, including new files. Recheck what a later fix could invalidate.
+- **“Could I debug this myself next month?”** Follow a concrete example through the code, see where it can fail and find the test that would catch it.
 
-Install any one of them. Add the others when you need continuity or a closer look at the work.
-
-## Try it in one session
-
-In Codex, ask the skill installer to install just the execution skill from the tagged release.
-
-```text
-$skill-installer Install the skill at skills/project-exec from the GitHub
-repository iamy1m/project-done at ref v1.0.0. Keep any existing installation.
-```
-
-Open your project and try a read-only investigation. Replace the example with a behavior you care about.
-
-```text
-$project-exec A customer can cancel an unpaid order. What happens
-if payment clears during cancellation? Trace the current code.
-Give me a proposed change and one test that could disprove it.
-Keep this read-only. Wait for my decision.
-```
-
-Look for a code location, an observable result and a decision you can make. When the plan is clear, you can authorize the work in one reply.
-
-```text
-I approve the plan. Implement it in the service and its tests.
-Run local tests, review the diff and fix issues within scope.
-Stop at my review. No commits, external calls or deployment.
-```
-
-[Install all three or upgrade from an older skill](docs/en/guide.md#installation) · [Follow the full cancellation example](examples/README.md#feature-walkthrough)
-
-## How work moves between sessions
+## How it works
 
 ```mermaid
 flowchart TD
-  A[Task or incident] --> B[Exec investigates and proposes a plan]
-  B --> C{You approve the plan and authorize changes?}
+  A[You describe the task] --> B[Exec checks the code and proposes acceptance cases]
+  B --> C{Approve the plan and authorize the work?}
   C -->|Revise| B
-  C -->|Yes| D[Implement, verify and review]
-  D --> E[You review the evidence and the diff]
-  B -. Decisions .-> F[(Log / Markdown)]
-  D -. Evidence .-> F
-  F -. Resume .-> B
-  E -->|On request| G[Retro explains the change or extracts a lesson]
-  G -. Check against current code .-> B
+  C -->|Yes| D[Implement, test and self-review]
+  D --> E[Independent review when needed and available]
+  E -->|Issues found| D
+  E --> F[Lead checks the final changes and evidence]
+  F --> G[You review the diff and decide what ships]
+  B -. Decisions .-> L[(Log)]
+  F -. Results and gaps .-> L
+  L -. Resume in a new session .-> B
+  G -->|On request| R[Retro explains the code and extracts lessons]
 ```
 
-- **Your approval sets the scope.** You can approve a plan and authorize implementation together. A request for analysis stays at analysis. Commits, releases and operations on external systems have separate boundaries.
-- **Small changes stay small.** A one-line fix can use a one-sentence plan and a focused check. Formal work calls for an independent review where available. The handoff says which checks actually ran.
-- **A record travels with the task.** Give one coordinator permission to maintain a private record across sessions. Unresolved questions and superseded decisions stay visible. A new session checks the current code before relying on it.
-- **Lessons have a shelf life.** Retro can explain the implementation or recover a previous incident. Exec checks whether the same conditions still hold today.
+For a small fix, a short plan, a focused test and self-review may be enough. For a larger change, the lead coordinates the work, gives each workspace one writer and asks a separate reviewer to challenge the implementation. If a decision changes the scope, the agent brings that decision back to you.
 
-## Where to go next
+## Meet the skills
 
-[Installation and usage](docs/en/guide.md) · [Configuration and FAQ](docs/en/guide.md#configuration) · [Small bug](examples/README.md#small-bug) · [Production incident](examples/README.md#production-incident) · [Contributing](CONTRIBUTING.md) · [Changes](CHANGELOG.md)
+| Skill | When to use it | What you get |
+| --- | --- | --- |
+| [`$project-exec`](skills/project-exec/SKILL.md) | “Take this from a requirement to my final review.” | An agreed plan, scoped changes, test evidence, review findings and a guide to the diff. |
+| [`$project-log`](skills/project-log/SKILL.md) | “Let another session pick this up tomorrow.” | A short `process.md` with current decisions, owners, blockers and links to supporting evidence. |
+| [`$project-retro`](skills/project-retro/SKILL.md) | “Help me understand what we built and what we learned.” | A guided code reading, a project retrospective, an incident analysis or a lesson to try on a future task. |
 
-The skills are Markdown instructions. They provide no background service, file lock or access control. Independent review depends on available agents. Keep permissions in your tools, keep private records outside public repositories, and check results before releasing. The instructions are maintained in English. Replies and records can follow your language.
+Install any one skill or combine all three. With your permission, Log keeps the record current as decisions change. Retro works in chat by default. Saving a lesson or incident is a separate choice.
 
-Released under the [MIT License](LICENSE).
+## Quick start
+
+In Codex, start with Exec. The [installation guide](docs/en/guide.md#installation) covers all three skills, manual installation and upgrades.
+
+```text
+$skill-installer Install skills/project-exec from the GitHub repository
+iamy1m/project-done at ref v1.0.0. Keep any existing installation.
+```
+
+Open your project and try a read-only investigation. Substitute a behavior from your own code.
+
+```text
+$project-exec The order list shows a dash when the quantity is zero.
+Trace the value to the formatter. Which other values are affected?
+Propose the smallest fix and acceptance cases. Read only. Wait for me.
+```
+
+Look for the line that treats zero as missing and examples that distinguish zero from an absent value. If the plan fits, you can authorize the rest in one reply.
+
+```text
+Zero is a valid quantity. I approve the missing-value check.
+Implement it in the formatter and its tests. Run the local tests,
+review the diff and fix issues within scope. Stop at my review.
+No commits, external calls or deployment.
+```
+
+## Real-world scenarios
+
+**Three tests passed. The customer still saw the wrong answer.** In the [order cancellation example](examples/README.md#feature-walkthrough), payment clears just before cancellation. The order stays paid, yet the handler tells the customer it was cancelled. An independent reviewer spots what all three tests missed. The developer reproduces the bug by making payment win the race in a test.
+
+| Situation | What to ask |
+| --- | --- |
+| [Feature development](examples/README.md#feature-walkthrough) | Which outcome should the customer see if payment wins? Agree on that before implementation. |
+| [Small bug](examples/README.md#small-bug) | Can we prove the fix with three formatter inputs and skip the project record? |
+| [Incident investigation](examples/README.md#production-incident) | Which redacted event would tell us whether the first request or a retry changed the order? |
+| [Multi-agent handoff](examples/README.md#5-pick-up-in-another-session) | Who owns the next edit, and do the previous tests still cover this version? |
+| [Code walkthrough](docs/en/guide.md#3-learn-how-it-works) | Follow one exported row. Where could it disappear, and which test would notice? |
+
+If you installed Log and Retro, try these two questions on the same feature. The first helps you resume work. The second helps you understand the implementation.
+
+```text
+$project-log Read the existing cancellation record and current code.
+What response did we agree on if payment wins? Which tests still apply
+to this version, and what remains unverified? Read only.
+```
+
+```text
+$project-retro Walk me through the cancellation code. How can zero
+writes mean either that the order was already cancelled or that payment
+won the race? Which test should I read first? Explain in chat only.
+```
+
+## Design principles
+
+**Less supervision. More understanding.**
+
+- **Human decisions.** You own the requirements, consequential tradeoffs and final acceptance.
+- **Agent autonomy.** Once authorized, agents work through fixes and rechecks to the agreed stopping point.
+- **Persistent context.** A readable Markdown record keeps decisions useful beyond a single chat.
+- **Independent review.** A reviewer who did not design or implement the change challenges its assumptions. The handoff names any review that could not happen.
+- **Continuous learning.** Turn a failure into a question you can use on the next project, with clear limits on when the lesson applies.
+- **Modular design.** Each skill works independently, even without a custom `AGENTS.md`.
+
+## Documentation
+
+[User guide](docs/en/guide.md) · [Configuration](docs/en/guide.md#configuration) · [Worked examples](examples/README.md) · [简体中文手册](docs/zh-CN/guide.md) · [Changelog](CHANGELOG.md)
+
+## FAQ
+
+**Do the skills run in the background or lock files?** No. They are instructions for Codex. Agent availability, isolation and access controls depend on your tools. Keep private records outside public repositories.
+
+**Does approval include pushing or deploying?** Only when you explicitly authorize those steps. A change ready for human review may still need integration testing.
+
+**Can I use another language or switch models?** The skills are maintained in English. Replies and records can follow your language. When switching models, start by checking the record against the current code. Behavior can vary by model.
+
+## Contributing
+
+Found a case where an agent started too early or missed a handoff? Share a small, fictional reproduction with the expected stopping point. See [Contributing](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)
