@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "project-done"
 version = "1.0.0"
-description = "Python port of the Project Done Codex skill rulebook — every rule kept verbatim and made queryable"
+description = "Agent-agnostic Python port of the Project Done rulebook — verbatim rules, query engine and CLI for Codex, Claude Code, Cursor or any agent"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

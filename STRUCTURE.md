@@ -3,7 +3,9 @@
 This is a Python port of the original `iamy1m/project-done` Codex-skill
 repository. **The original repository is untouched.** The port keeps every
 rule verbatim, changes only the form of expression (Markdown instruction →
-typed Python data + query engine), and adds a runnable CLI.
+typed Python data + query engine), and adds a runnable CLI. Unlike the
+original, this port is **agent-agnostic**: it can be used from Codex, Claude
+Code, Cursor, or any environment that can run a shell or import Python.
 
 ## What changed and what did not
 
@@ -167,6 +169,42 @@ interpretation and all actions stay with the agent following `AGENT.md`.
 | --- | --- | --- | --- |
 | `run-md` | `md_runner.py` | shell code blocks only | executes commands |
 | `agent-plan` | `md_agent.py` | the entire document (semantic) | produces a plan for an agent |
+
+## Using the port outside Codex (Claude Code, Cursor, others)
+
+The original project is a Codex skill package. Its guide says *"Use a Codex
+client that supports Agent Skills"* (`docs/en/guide.md:9`), installs into
+`$HOME/.agents/skills/` (`guide.md:25`), verifies via the Codex `$` menu
+(`guide.md:53`), and each skill ships an `agents/openai.yaml` interface. Its
+FAQ says *"They are instructions for Codex"* (`README.md:124`). It never
+claims support for Claude Code or Cursor.
+
+This port has **no such dependency**. The rulebook is a Python package with a
+CLI and an importable API. Any agent that can run a shell command can use it.
+
+| Environment | How to use |
+| --- | --- |
+| Claude Code | `pip install -e .`, then call `python -m project_done ...` from the terminal. Load `AGENT.md` as a project instruction file if your setup supports one. |
+| Cursor | Same CLI from the integrated terminal; add `AGENT.md` to project rules so the agent knows the stopping-point and permission conventions. |
+| Any other agent | Import the API (`ENGINE`, `AgentAdapter`, `CommandAgentAdapter`) or call the CLI; the end-to-end golden adapter is agent-agnostic too. |
+| No agent at all | CLI/API queries still work — this is just a queryable rulebook. |
+
+The original `$project-exec` / `$project-log` / `$project-retro` slash commands
+are Codex discovery features and do not exist here. The port exposes the same
+rules as queries instead:
+
+| Original Codex command | Python-port equivalent |
+| --- | --- |
+| `$skill-installer Install ...` | `pip install -e .` |
+| `$project-exec` (plan / investigate) | `python -m project_done rules project-exec`, `plan`, `decide` |
+| `$project-log` (records) | `python -m project_done doc project-log SKILL.md` |
+| `$project-retro` (walkthrough) | `python -m project_done doc project-retro SKILL.md`, `agent-plan` |
+
+Two honest limits: this port does **not** reimplement the slash commands as
+agent behaviour, and it does not write the original `process.md` records by
+itself. It packages the rules so any agent can read and enforce them. See
+`AGENT.md` for the instruction file that carries the stopping-point and
+permission conventions across agents.
 
 ## Maintenance and regression tooling
 

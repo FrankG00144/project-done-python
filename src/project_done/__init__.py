@@ -1,8 +1,10 @@
-"""Project Done — Python port of the Codex skill rulebook.
+"""Project Done — agent-agnostic Python port of the rulebook.
 
-The original project ships three agent skills as Markdown instructions. This
+The original project ships three Codex skills as Markdown instructions. This
 package keeps every rule verbatim as Python data and exposes a query engine
-and CLI over it. The source repository is never modified.
+and CLI over it. It does not depend on Codex skill discovery and can be used
+from Codex, Claude Code, Cursor, or any agent that can run a shell or import
+Python. The source repository is never modified.
 
 Quick start::
 
