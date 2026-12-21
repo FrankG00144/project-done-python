@@ -13,6 +13,8 @@
 
 When you come back, you get a suggested reading order for the diff, the checks that actually ran and the risks that remain. If someone else picks up the work, a short Markdown record can tell them which decisions still stand. If you want to maintain the code yourself, ask for a walkthrough that traces one request through the code, from entry point to result.
 
+> **Repository note.** Alongside the original Codex skills, this repository ships an **agent-agnostic Python port** — the same rulebook as a CLI and an importable API, usable from Claude Code, Cursor, or any agent. See [Using the port outside Codex](#using-the-port-outside-codex) and [STRUCTURE.md](STRUCTURE.md).
+
 ## Why Project Done?
 
 Writing code is only part of the work you delegate. You may still find yourself asking the same questions on every task.
@@ -77,6 +79,28 @@ Implement it in the formatter and its tests. Run the local tests,
 review the diff and fix issues within scope. Stop at my review.
 No commits, external calls or deployment.
 ```
+
+## Using the port outside Codex
+
+The original project is a Codex skill package — its guide asks for a Codex client with Agent Skills, installs into `$HOME/.agents/skills/`, and the skills are invoked with `$project-exec` / `$project-log` / `$project-retro`. It does not claim support for Claude Code or Cursor.
+
+This repository also includes an **agent-agnostic Python port**. The rulebook is a Python package with a CLI and an importable API; any agent that can run a shell command can use it.
+
+| Environment | How to use |
+| --- | --- |
+| Claude Code | `pip install -e .`, then call `python -m project_done ...` from the terminal. Load `AGENT.md` as a project instruction file if your setup supports one. |
+| Cursor | Same CLI from the integrated terminal; add `AGENT.md` to project rules so the agent knows the stopping-point and permission conventions. |
+| Any other agent | Import the API (`ENGINE`, `AgentAdapter`) or call the CLI. |
+| No agent | The CLI and API are still a queryable rulebook. |
+
+| Codex command | Python-port equivalent |
+| --- | --- |
+| `$skill-installer Install ...` | `pip install -e .` |
+| `$project-exec` | `python -m project_done rules project-exec`, `plan`, `decide` |
+| `$project-log` | `python -m project_done doc project-log SKILL.md` |
+| `$project-retro` | `python -m project_done doc project-retro SKILL.md`, `agent-plan` |
+
+See [STRUCTURE.md](STRUCTURE.md) for the full command list and the reserved end-to-end agent test interface.
 
 ## Real-world scenarios
 

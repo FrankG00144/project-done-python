@@ -14,6 +14,8 @@
 
 等你回来，Agent 会告诉你先看哪几处改动、实际跑过哪些测试、还有什么风险。换个会话接手时，一份简短的 Markdown 记录能说明哪些决定仍然有效。想自己维护这段代码时，还可以让 Agent 带你在代码里跟踪一次请求，从入口一路读到结果。
 
+> **仓库说明。** 除原有的 Codex 技能外，本仓库还附带一份**与 Agent 无关的 Python 移植版**——同一套规则以 CLI 和可导入 API 的形式提供，可用于 Claude Code、Cursor 或任意 Agent。见[在 Codex 之外使用移植版](#在-codex-之外使用移植版)与 [STRUCTURE.md](STRUCTURE.md)。
+
 ## 为什么需要 Project Done？
 
 把代码交给 AI 写以后，你可能还在每个任务里反复操心这几件事。
@@ -77,6 +79,28 @@ $project-exec 订单列表里数量为零时显示成了横杠。
 只改格式化函数和对应测试。允许运行本地测试、审查差异并修复范围内的问题。
 交给我 Review 就停，不提交、不访问外部服务、不部署。
 ```
+
+## 在 Codex 之外使用移植版
+
+原项目是一个 Codex 技能包——手册要求使用支持 Agent Skills 的 Codex 客户端，安装到 `$HOME/.agents/skills/`，技能通过 `$project-exec` / `$project-log` / `$project-retro` 调用。它并未声明支持 Claude Code 或 Cursor。
+
+本仓库另外提供一份**与 Agent 无关的 Python 移植版**。规则是一个带 CLI 和可导入 API 的 Python 包；任何能运行 shell 命令的 Agent 都能使用。
+
+| 环境 | 用法 |
+| --- | --- |
+| Claude Code | `pip install -e .`，然后在终端调用 `python -m project_done ...`。如果你的环境支持项目指令文件，可加载 `AGENT.md`。 |
+| Cursor | 在集成终端使用同样的 CLI；把 `AGENT.md` 加入项目规则，让 Agent 了解停止点和权限约定。 |
+| 其他 Agent | 导入 API（`ENGINE`、`AgentAdapter`）或调用 CLI；端到端 golden 适配器同样与 Agent 无关。 |
+| 不用 Agent | CLI 和 API 仍是一份可查询的规则库。 |
+
+| Codex 命令 | Python 移植版对应命令 |
+| --- | --- |
+| `$skill-installer Install ...` | `pip install -e .` |
+| `$project-exec` | `python -m project_done rules project-exec`、`plan`、`decide` |
+| `$project-log` | `python -m project_done doc project-log SKILL.md` |
+| `$project-retro` | `python -m project_done doc project-retro SKILL.md`、`agent-plan` |
+
+完整命令列表与预留的端到端 Agent 测试接口见 [STRUCTURE.md](STRUCTURE.md)。
 
 ## 实际使用场景
 
