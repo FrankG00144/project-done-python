@@ -9,7 +9,7 @@
   <a href="./LICENSE">MIT</a>
 </p>
 
-**Project Done gives you three Codex skills for taking a feature or bug fix from an agreed plan to code you can review.** You decide what should change, approve the approach and set the limits. Agents implement, test and review the change within those limits.
+**Project Done takes a feature or bug fix from an agreed plan to code you can review — as three Codex skills or as an agent-agnostic Python package.** You decide what should change, approve the approach and set the limits. Agents implement, test and review the change within those limits.
 
 When you come back, you get a suggested reading order for the diff, the checks that actually ran and the risks that remain. If someone else picks up the work, a short Markdown record can tell them which decisions still stand. If you want to maintain the code yourself, ask for a walkthrough that traces one request through the code, from entry point to result.
 
