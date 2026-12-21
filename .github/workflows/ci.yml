@@ -1,0 +1,48 @@
+name: CI
+
+# Regression protection the original project lacked: tests, verbatim
+# fidelity, golden-set behaviour checks and documentation consistency.
+#
+# The `golden` step below is engine-level only (no LLM, no network). A real
+# end-to-end agent run is reserved behind `golden --adapter command` and an
+# opt-in job template at agent-e2e.yml.example; it is deliberately not enabled
+# here so CI stays credential-free.
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install package and test deps
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . pytest
+
+      - name: Unit tests
+        run: python -m pytest -q
+
+      - name: Golden set (rulebook regression)
+        run: python -m project_done golden
+
+      - name: Verbatim fidelity (rulebook == original)
+        # The original checkout is not present in CI; structure + anchors are
+        # still verified. Source byte-comparison runs locally when available.
+        run: python -m project_done verify
+
+      - name: Documentation checks
+        run: python tools/check_docs.py
+
+      - name: Rebuild generated content is deterministic
+        # Regenerate from the source checkout if present would require cloning
+        # the original; instead assert the generated modules import cleanly.
+        run: python -c "import project_done; from project_done import REGISTRY; print('skills:', len(REGISTRY.skills))"

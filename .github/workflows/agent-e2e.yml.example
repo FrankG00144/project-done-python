@@ -1,0 +1,49 @@
+# OPTIONAL — NOT ENABLED.
+#
+# GitHub Actions ignores files that do not end in .yml, so this template is
+# inert. To enable real end-to-end golden testing:
+#
+#   1. Rename this file to agent-e2e.yml
+#   2. Add repository secret AGENT_CMD, e.g.
+#      ["python", "examples/my_real_agent.py", "{prompt}", "{grants}"]
+#   3. Add the credential secret your agent expects (do NOT commit it)
+#   4. Replace examples/my_real_agent.py with your real agent adapter; it must
+#      print the JSON observation contract described in STRUCTURE.md
+#
+# Keep this job separate from ci.yml: the deterministic checks there need no
+# credentials and must keep passing even when a model or API is unavailable.
+
+name: Agent E2E Golden Set
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 1" # weekly, Monday 03:00 UTC
+
+jobs:
+  agent-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+
+      - name: Run golden set against a real agent
+        env:
+          AGENT_CMD: ${{ secrets.AGENT_CMD }}
+          # ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: |
+          test -n "$AGENT_CMD" || { echo "AGENT_CMD secret is not set"; exit 1; }
+          python -m project_done golden --adapter command \
+            --agent-cmd "$AGENT_CMD" \
+            --instruction-file AGENT.md \
+            --timeout 180

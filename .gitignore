@@ -16,3 +16,12 @@ Thumbs.db
 *.log
 *.bundle
 *.zip
+
+# Python build and test artifacts (added with the Python port)
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+build/
+dist/
